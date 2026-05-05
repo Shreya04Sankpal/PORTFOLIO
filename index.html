@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shreya Sankpal | Portfolio 🌊</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor-ring"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- CSS CONTAINER (Injected via JS on load) -->
+  <div id="pet-container"></div>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">SHREYA SANKPAL</div>
+      <div class="hamburger" id="hamburger">
+
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Surface</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#skills-tools">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Shreya Sankpal</h1>
+      <div class="hero-typewriter">
+        <span class="typewriter-text"></span><span class="cursor">|</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#about" class="cta-button">Dive Into My Work 🌊</a>
+      </div>
+    </div>
+    <div class="hero-img-wrapper">
+      <div class="hero-ring">
+        <img src="shreya.png" alt="Shreya Sankpal" class="hero-photo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME PREVIEW SECTION -->
+  <section id="resume-preview" class="resume-section">
+
+    <!-- Trigger Button -->
+    <div class="resume-btn-wrapper">
+      <button class="resume-toggle-btn" id="resumeToggleBtn" onclick="toggleResume()">
+        <span class="btn-icon">📄</span>
+        <span class="btn-text">View My Resume</span>
+        <span class="btn-arrow" id="resumeArrow">↓</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Resume Card -->
+    <div class="resume-card-wrapper" id="resumeCard">
+      <div class="resume-card">
+
+        <!-- Card Header -->
+        <div class="resume-card-header">
+          <span class="resume-card-title">📋 Shreya Sankpal — Resume</span>
+          <div class="resume-header-actions">
+            <!-- Download Dropdown -->
+            <div class="download-wrapper" id="downloadWrapper">
+              <button class="download-main-btn" id="downloadBtn" onclick="toggleDownloadMenu()" aria-haspopup="true" aria-expanded="false">
+                <span>⬇ Download</span>
+                <span class="dl-chevron" id="dlChevron">▾</span>
+              </button>
+              <ul class="download-menu" id="downloadMenu" role="menu">
+                <li role="menuitem"><button onclick="downloadResume('pdf')" class="dl-option"><span class="dl-fmt-icon">📄</span> PDF</button></li>
+                <li role="menuitem"><button onclick="downloadResume('png')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> PNG</button></li>
+                <li role="menuitem"><button onclick="downloadResume('jpg')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> JPG</button></li>
+              </ul>
+            </div>
+            <button class="resume-close-btn" onclick="toggleResume()">✕</button>
+          </div>
+        </div>
+
+        <!-- Resume Image (clickable for fullscreen) -->
+        <div class="resume-img-container">
+          <img src="resume.png" alt="Shreya Sankpal Resume" class="resume-img" id="resumeImg" onclick="openLightbox()"
+            title="Click to view fullscreen" />
+          <div class="resume-zoom-hint">🔍 Click image to zoom fullscreen</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Lightbox Overlay -->
+    <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+      <div class="lightbox-content">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img src="resume.png" alt="Resume Fullscreen" class="lightbox-img" />
+        <!-- Download button inside lightbox -->
+        <div class="lightbox-download-bar">
+          <div class="download-wrapper" id="lbDownloadWrapper">
+            <button class="download-main-btn lb-dl-btn" id="lbDownloadBtn" onclick="toggleLbDownloadMenu()">
+              <span>⬇ Download As</span>
+              <span class="dl-chevron" id="lbDlChevron">▾</span>
+            </button>
+            <ul class="download-menu" id="lbDownloadMenu" role="menu">
+              <li role="menuitem"><button onclick="downloadResume('pdf')" class="dl-option"><span class="dl-fmt-icon">📄</span> PDF</button></li>
+              <li role="menuitem"><button onclick="downloadResume('png')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> PNG</button></li>
+              <li role="menuitem"><button onclick="downloadResume('jpg')" class="dl-option"><span class="dl-fmt-icon">🖼️</span> JPG</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section reveal">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-card glowing-card">
+
+      <p class="about-text">
+        Hi! I'm Shreya Shrikrishna Sankpal, a passionate Computer Engineering
+        student currently in my 1st year, 2nd semester at MIT Academy of Engineering,
+        Alandi. I have a strong foundation in Python and a deep curiosity for
+        technology, software development, and problem-solving. I love turning
+        ideas into reality through code.
+      </p>
+    </div>
+  </section>
+
+  <!-- EDUCATION SECTION -->
+  <section id="education" class="section">
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="drop-marker"></div>
+        <div class="timeline-content glowing-card">
+          <h3>🎓 B.Tech Computer Engineering</h3>
+          <p class="institution">MIT Academy of Engineering, Alandi</p>
+          <p class="date">2024–2028 | 1st Year, 2nd Semester | Pursuing</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="drop-marker"></div>
+        <div class="timeline-content glowing-card">
+          <h3>🏫 12th (HSC)</h3>
+          <p class="institution">Air Force School Hebbal, Bangalore</p>
+          <p class="date">Completed</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="drop-marker"></div>
+        <div class="timeline-content glowing-card">
+          <h3>🏫 10th (SSC)</h3>
+          <p class="institution">Air Force School Hebbal, Bangalore</p>
+          <p class="date">Completed</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SHOWCASE SECTION -->
+  <section id="certifications" class="cert-showcase-section">
+
+    <!-- Section Header -->
+    <div class="cert-showcase-header">
+      <div class="cert-counter-wrapper">
+        <span class="cert-counter-num" id="certCounter">0</span>
+        <span class="cert-counter-label">Certificates Earned</span>
+      </div>
+      <h2 class="cert-showcase-title">Certifications &amp; Achievements<span class="title-underline"></span></h2>
+      <p class="cert-showcase-sub">A snapshot of my verified learning milestones</p>
+    </div>
+
+    <!-- Simple Showcase Grid -->
+    <div class="cert-simple-grid">
+      <img src="TKN.jpg" alt="C Programming Bootcamp Certificate" class="cert-raw-image" />
+      <img src="contest.png" alt="GFG X Nova Programming Contest" class="cert-raw-image" />
+      <img src="claude1.png" alt="AI Fluency for Nonprofits" class="cert-raw-image" />
+      <img src="claude2.png" alt="AI Fluency for Students" class="cert-raw-image" />
+      <img src="claude3.png" alt="Claude 101" class="cert-raw-image" />
+      <img src="claude4.png" alt="AI Fluency Framework" class="cert-raw-image" />
+      <img src="python1.png" alt="Python Essentials 1" class="cert-raw-image" />
+      <img src="python2.png" alt="Python Essentials 2" class="cert-raw-image" />
+    </div>
+  </section>
+
+  <!-- SKILLS & TOOLS SECTION -->
+  <section id="skills-tools" class="skills-showcase-section">
+
+    <!-- Header -->
+    <div class="sk-header">
+      <div class="sk-counter-wrapper">
+        <span class="sk-counter-num" id="skillCounter">0</span>
+        <span class="sk-counter-label">Skills &amp; Tools Mastered</span>
+      </div>
+      <h2 class="sk-title">Skills &amp; Tools<span class="sk-title-underline"></span></h2>
+      <p class="sk-subtitle">Technologies I work with daily — certified, explored &amp; actively growing</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="sk-filter-bar">
+      <button class="sk-filter-btn active" data-skfilter="all" onclick="filterSkills('all', this)">All</button>
+      <button class="sk-filter-btn" data-skfilter="core" onclick="filterSkills('core', this)">💻 Core Skills</button>
+      <button class="sk-filter-btn" data-skfilter="ai" onclick="filterSkills('ai', this)">🤖 AI Tools</button>
+      <button class="sk-filter-btn" data-skfilter="cloud" onclick="filterSkills('cloud', this)">☁️ Cloud</button>
+      <button class="sk-filter-btn" data-skfilter="dev" onclick="filterSkills('dev', this)">🛠️ Dev Tools</button>
+      <button class="sk-filter-btn" data-skfilter="certified" onclick="filterSkills('certified', this)">🏅 Certified</button>
+    </div>
+
+    <!-- GROUP 0: Core Programming Skills — Cascade Drop -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">💻 Core Programming Skills</h3>
+      <div class="sk-grid">
+
+        <div class="sk-card sk-cascade" data-skcat="core" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🐍</span>
+            <h4 class="sk-name">Python</h4>
+            <p class="sk-platform">Intermediate</p>
+            <span class="sk-pill blue-pill">Core Skills</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="core" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🌐</span>
+            <h4 class="sk-name">HTML</h4>
+            <p class="sk-platform">Beginner</p>
+            <span class="sk-pill blue-pill">Core Skills</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="core" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🎨</span>
+            <h4 class="sk-name">CSS</h4>
+            <p class="sk-platform">Beginner</p>
+            <span class="sk-pill blue-pill">Core Skills</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="core" data-skidx="3">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🔀</span>
+            <h4 class="sk-name">Git &amp; GitHub</h4>
+            <p class="sk-platform">Beginner</p>
+            <span class="sk-pill blue-pill">Core Skills</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="core" data-skidx="4">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">💻</span>
+            <h4 class="sk-name">C Language</h4>
+            <p class="sk-platform">Beginner</p>
+            <span class="sk-pill blue-pill">Core Skills</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="core" data-skcert="gold" data-skidx="5">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🧠</span>
+            <h4 class="sk-name">Problem Solving</h4>
+            <p class="sk-platform">Cross-domain</p>
+            <span class="sk-pill gold-pill">✦ Core Strength</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 1: AI & Prompt Tools — Cascade Drop -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">🤖 AI &amp; Prompt Tools</h3>
+      <div class="sk-grid" id="skGroupAI">
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skcert="gold" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🧠</span>
+            <h4 class="sk-name">Claude AI</h4>
+            <p class="sk-platform">Anthropic</p>
+            <span class="sk-pill gold-pill">✦ Certified</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">✨</span>
+            <h4 class="sk-name">Google Gemini AI</h4>
+            <p class="sk-platform">Google DeepMind</p>
+            <span class="sk-pill blue-pill">AI Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🪟</span>
+            <h4 class="sk-name">Microsoft Copilot</h4>
+            <p class="sk-platform">Microsoft</p>
+            <span class="sk-pill blue-pill">AI Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skidx="3">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🤗</span>
+            <h4 class="sk-name">Hugging Face</h4>
+            <p class="sk-platform">Model Explorer</p>
+            <span class="sk-pill blue-pill">AI Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-cascade" data-skcat="ai" data-skcert="gold" data-skidx="4">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">⚡</span>
+            <h4 class="sk-name">Prompt Engineering</h4>
+            <p class="sk-platform">Cross-Platform</p>
+            <span class="sk-pill gold-pill">✦ Expert</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 2: Cloud Platforms — Pulse Expand -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">☁️ Cloud Platforms</h3>
+      <div class="sk-grid" id="skGroupCloud">
+
+        <div class="sk-card sk-pulse" data-skcat="cloud" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🔵</span>
+            <h4 class="sk-name">Microsoft Azure</h4>
+            <p class="sk-platform">AZ-900 Fundamentals</p>
+            <span class="sk-pill blue-pill">Cloud</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-pulse" data-skcat="cloud" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">☁️</span>
+            <h4 class="sk-name">Google Cloud</h4>
+            <p class="sk-platform">Essentials Track</p>
+            <span class="sk-pill blue-pill">Cloud</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-pulse" data-skcat="cloud" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🟦</span>
+            <h4 class="sk-name">IBM Cloud</h4>
+            <p class="sk-platform">Free Tier</p>
+            <span class="sk-pill blue-pill">Cloud</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 3: Dev Tools — Slide from Left -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">💻 Dev Tools &amp; Coding</h3>
+      <div class="sk-grid" id="skGroupDev">
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🐙</span>
+            <h4 class="sk-name">GitHub Copilot</h4>
+            <p class="sk-platform">GitHub Education Pack</p>
+            <span class="sk-pill blue-pill">Dev Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">📓</span>
+            <h4 class="sk-name">Jupyter Notebooks</h4>
+            <p class="sk-platform">Python / Data Science</p>
+            <span class="sk-pill blue-pill">Dev Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🔷</span>
+            <h4 class="sk-name">VS Code + AI Ext.</h4>
+            <p class="sk-platform">Microsoft</p>
+            <span class="sk-pill blue-pill">Dev Tools</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-slide-left" data-skcat="dev" data-skcert="gold" data-skidx="3">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🗄️</span>
+            <h4 class="sk-name">MySQL</h4>
+            <p class="sk-platform">Database</p>
+            <span class="sk-pill gold-pill">✦ On Resume</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 4: Certifications & Badges — Flip Reveal -->
+    <div class="sk-group">
+      <h3 class="sk-group-label">🏅 Certifications &amp; Badges</h3>
+      <div class="sk-grid" id="skGroupCert">
+
+        <div class="sk-card sk-flip-reveal" data-skcat="certified" data-skcert="gold" data-skidx="0">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🌐</span>
+            <h4 class="sk-name">Google Digital Garage</h4>
+            <p class="sk-platform">Google — Free Certificate</p>
+            <span class="sk-pill gold-pill">✦ Certified</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-flip-reveal" data-skcat="certified" data-skcert="gold" data-skidx="1">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">🏆</span>
+            <h4 class="sk-name">IBM SkillsBuild AI</h4>
+            <p class="sk-platform">IBM — AI Badge</p>
+            <span class="sk-pill gold-pill">✦ Certified</span>
+          </div>
+        </div>
+
+        <div class="sk-card sk-flip-reveal" data-skcat="certified" data-skidx="2">
+          <div class="sk-card-inner">
+            <span class="sk-emoji">📋</span>
+            <h4 class="sk-name">Notion AI</h4>
+            <p class="sk-platform">Notion</p>
+            <span class="sk-pill blue-pill">Certified</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section reveal">
+    <h2 class="section-title">Feel free to CONNECT </h2>
+    <div class="contact-container">
+      <div class="contact-card glowing-card">
+        <div class="contact-links">
+          <a href="mailto:sryasankpal0408@gmail.com" class="contact-item">
+            <span class="icon">📧</span>  E mail
+          </a>
+          <a href="https://www.linkedin.com/authwall?trk=gf&trkInfo=AQGe8dH3LJlZKAAAAZ33v3kwuptExcWnZFwOXRsK1Zpzj72ljFy7aHTN8yIksNOa-4Z0d4wiz__UuH1VEzYXeFi9K7F6A3KCrIwbiMvQHWe5E3Q05jGi6fnndIs_Q21cSMAgPHY=&original_referer=http://127.0.0.1:5500/&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fshreya-sankpal-272867382" target="_blank" class="contact-item">
+            <span class="icon">💼</span> LinkedIn
+          </a>
+          
+          <a href="https://github.com/Shreya04Sankpal" target="_blank" class="contact-item">
+            <span class="icon">🐙</span> GitHub
+          </a>
+        </div>
+
+        <form id="contact-form">
+          <div class="form-group">
+            <input type="text" placeholder="Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">SEND</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Shreya Sankpal | Built with 💙 from the Deep</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
